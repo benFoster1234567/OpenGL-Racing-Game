@@ -50,22 +50,37 @@ namespace Engine::Core
 
 		void addAsset(const std::string& name, AssetVariant&& asset);
 
-		std::vector<ShaderData*> shaderList();
-		std::vector<MaterialData*> materialList();
-		std::vector<MeshData*> meshList();
-		std::vector<TextureData*>textureList();
+		std::vector<ShaderData*> shaderList() const
+		{
+			return m_shaders.getRawPointerList();
+		}
 
-		TextureId getTextureId(const std::string& name)
+		std::vector<MaterialData*> materialList() const
+		{
+			return m_materials.getRawPointerList();
+		}
+
+		std::vector<MeshData*> meshList() const
+		{
+			return m_meshes.getRawPointerList();
+		}
+
+		std::vector<TextureData*> textureList() const
+		{
+			return m_textures.getRawPointerList();;
+		}
+
+		TextureId getTextureId(const std::string& name) const
 		{
 			return m_textures.getId(name);
 		}
 
-		ShaderId getShaderId(const std::string& name)
+		ShaderId getShaderId(const std::string& name) const
 		{
 			return m_shaders.getId(name);
 		}
 
-		MeshId getMeshId(const std::string& name)
+		MeshId getMeshId(const std::string& name) const
 		{
 			return m_meshes.getId(name);
 		}

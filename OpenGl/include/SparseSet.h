@@ -20,7 +20,7 @@ public:
 		m_denseToSparse.reserve(Capacity);
 	}
 
-	bool contains(size_t index)
+	bool contains(size_t index) const
 	{
 		return m_sparse[index] != Capacity;
 	}

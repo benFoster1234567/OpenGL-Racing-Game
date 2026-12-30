@@ -109,25 +109,6 @@ void Engine::Core::AssetManager::addAsset(const std::string& name, AssetVariant&
 		}, std::move(asset));
 }
 
-std::vector<Engine::Core::ShaderData*> Engine::Core::AssetManager::shaderList()
-{
-	return m_shaders.getRawPointerList();
-}
-
-std::vector<Engine::Core::MaterialData*> Engine::Core::AssetManager::materialList()
-{
-	return m_materials.getRawPointerList();
-}
-
-std::vector<Engine::Core::MeshData*> Engine::Core::AssetManager::meshList()
-{
-	return m_meshes.getRawPointerList();
-}
-
-std::vector<Engine::Core::TextureData*> Engine::Core::AssetManager::textureList()
-{
-	return m_textures.getRawPointerList();;
-}
 
 
 

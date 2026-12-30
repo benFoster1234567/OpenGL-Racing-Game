@@ -57,6 +57,12 @@ namespace Engine::Core::ECS
 		}
 
 		template <std::derived_from<ComponentBase> T>
+		bool tryGetData(Entity entity, T*& data)
+		{
+			return getComponentArray<T>()->tryGetData(entity, data);
+		}
+
+		template <std::derived_from<ComponentBase> T>
 		void removeComponent(Entity entity)
 		{
 			getComponentArray<T>()->removeData(entity);

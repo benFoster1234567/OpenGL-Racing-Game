@@ -61,6 +61,18 @@ namespace Engine::Core::ECS
 			return m_componentArray[m_entityToIndexMap[entity]];
 		}
 
+		bool tryGetData(Entity entity, T*& data)
+		{
+			const auto it = m_entityToIndexMap.find(entity);
+			if (it == m_entityToIndexMap.end())
+			{
+				return false;
+			}
+
+			data = &m_componentArray[it->second];
+			return true;
+		}
+
 		void entityDestroyed(Entity entity) override
 		{
 			if (m_entityToIndexMap.find(entity) != m_entityToIndexMap.end())

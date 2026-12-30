@@ -74,6 +74,12 @@ namespace Engine::Core::ECS
 			return m_componentRegistry->getComponent<T>(entity);
 		}
 
+		template <std::derived_from<ComponentBase> T>
+		bool tryGetComponent(Entity entity, T*& data)
+		{
+			return m_componentRegistry->tryGetData<T>(entity, data);
+		}
+
 		template<class T>
 		ComponentType getComponentType()
 		{

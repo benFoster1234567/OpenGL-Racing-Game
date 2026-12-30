@@ -39,7 +39,7 @@ namespace Engine::Core
 			return m_assets.contains(it->second);
 		}
 
-		size_t getId(std::string name)
+		size_t getId(std::string name) const
 		{
 
 			auto it = m_nameToId.find(name);
@@ -144,7 +144,7 @@ namespace Engine::Core
 			return it != m_idToName.end() ? it->second : "";
 		}
 
-		std::vector<T*> getRawPointerList()
+		std::vector<T*> getRawPointerList() const
 		{
 			std::vector<T*> list{};
 

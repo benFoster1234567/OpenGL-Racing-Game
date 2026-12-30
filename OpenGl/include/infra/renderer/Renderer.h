@@ -21,6 +21,9 @@
 #include "SparseSet.h"
 #include "PointlightLoader.h"
 
+
+
+
 namespace Engine::Infra
 {
 	struct RenderCommand
