@@ -147,10 +147,14 @@
   <ItemGroup>
     <ClInclude Include="..\OpenGl\include\core\ecs\coordinator\EntityRegistry.h" />
     <ClInclude Include="ECSTest.h" />
+    <ClInclude Include="Test.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="..\OpenGl\src\core\EntityRegistry.cpp" />
     <ClCompile Include="main.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="cpp.hint" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

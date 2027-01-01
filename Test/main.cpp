@@ -2,10 +2,9 @@
 
 int main()
 {
-	using namespace Test;
-	ECSTest ecsTest{};
+	ECSTests::create();
 
-	ecsTest.Run();
+	ITestClass::runAll();
 
 	return 0;
 }

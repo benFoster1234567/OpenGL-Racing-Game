@@ -170,9 +170,7 @@
     <ClCompile Include="src\Main.cpp" />
     <ClCompile Include="src\infrastructure\Window.cpp" />
     <ClCompile Include="src\infrastructure\Renderer.cpp" />
-    <ClCompile Include="tests\RunTests.cpp" />
     <ClCompile Include="include\infra\renderer\assets\GpuShader.cpp" />
-    <ClCompile Include="tests\Tester.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="include\core\assets\AssetIds.h" />
@@ -232,7 +230,6 @@
     <ClInclude Include="include\IsUniquePtr.h" />
     <ClInclude Include="include\SparseSet.h" />
     <ClInclude Include="include\Transform.h" />
-    <ClInclude Include="tests\Tester.h" />
     <ClInclude Include="include\core\assets\TextureData.h" />
   </ItemGroup>
   <ItemGroup>

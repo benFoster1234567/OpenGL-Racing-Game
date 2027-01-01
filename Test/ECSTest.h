@@ -1,49 +1,33 @@
 #pragma once
 #include "../OpenGl/include/core/ecs/coordinator/Coordinator.h"
-
+#include "Test.h"
 #include <any>
 #include <iostream>
 
-
-namespace Test
+TEST_CLASS(ECSTests)
 {
-	class ECSTest
-	{
-		bool CoordinatorTestGetEntity()
+public:
+	TEST(CoordinatorTestGetEntity,
 		{
 			using namespace Engine::Core::ECS;
 			Coordinator coordinator{};
 			bool result{};
+			ASSERT_TRUE(coordinator.createEntity() == Entity{ 0 });
+			ASSERT_TRUE(coordinator.createEntity() == Entity{ 1 });
+			ASSERT_TRUE(coordinator.createEntity() == Entity{ 2 }); 
+		});
 
-			result = coordinator.createEntity() == Entity{ 0 };
-			result = coordinator.createEntity() == Entity{ 1 };
-			result = coordinator.createEntity() == Entity{ 2 };
-
-			return result;
-		}
-
-		bool CoordinatorTestRegisterComponent()
+	TEST(CoordinatorTestRegisterComponent,
 		{
 			using namespace Engine::Core::ECS;
 
-			struct TestComponent : ComponentBase
-			{
-				
-			};
+			struct TestComponent : ComponentBase {};
 
 			Coordinator coordinator{};
 			bool result{};
 			result = coordinator.createEntity() == Entity{ 0 };
-			
 			coordinator.registerComponent<TestComponent>();
-			result = coordinator.getComponentType<TestComponent>() == ComponentType{ 0 };
-			return result;
-		}
-	public:
-		void Run()
-		{
-			std::cout << "CoordinatorTestGetEntity: " << (CoordinatorTestGetEntity() ? "success" : "failed") << "\n";
-			std::cout << "CoordinatorTestRegisterComponent: " << (CoordinatorTestRegisterComponent() ? "success" : "failed") << "\n";
-		}
-	};
-}
+
+			ASSERT_TRUE(coordinator.getComponentType<TestComponent>() == ComponentType{ 0 });
+		});
+};

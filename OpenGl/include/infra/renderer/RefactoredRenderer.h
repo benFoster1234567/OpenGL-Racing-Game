@@ -53,5 +53,7 @@ namespace Engine::Infra
 			auto gpuTexture = std::make_unique<GpuTexture>(textureData);
 			m_gpuTextureCache.insert(textureId, std::move(gpuTexture));
 		}
+
+
 	};
 }
